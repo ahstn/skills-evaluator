@@ -1,0 +1,24 @@
+[tools]
+python = "3.12"
+uv = "0.9.27"
+ruff = "0.15.6"
+
+[tasks.setup]
+description = "Sync dependencies with uv"
+run = "uv sync"
+
+[tasks.lint]
+description = "Run Ruff lint checks"
+run = "uv run ruff check ."
+
+[tasks.format]
+description = "Format code with Ruff"
+run = "uv run ruff format ."
+
+[tasks.test]
+description = "Run unit tests"
+run = "uv run pytest"
+
+[tasks.check]
+description = "Run lint and tests"
+run = "mise run lint && mise run test"

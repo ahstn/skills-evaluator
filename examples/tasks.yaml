@@ -1,0 +1,147 @@
+tasks:
+  - id: t01
+    prompt: "Review this Python PR touching auth token validation and list the highest-risk bugs."
+    split: train
+    family: auth
+    should_activate: true
+    metadata: { baseline_success: 0.42 }
+  - id: t02
+    prompt: "Find missing regression tests in this Python billing diff."
+    split: train
+    family: billing
+    should_activate: true
+    metadata: { baseline_success: 0.45 }
+  - id: t03
+    prompt: "Assess bug risk in parser.py changes and provide severity-ranked findings."
+    split: train
+    family: parser
+    should_activate: true
+    metadata: { baseline_success: 0.48 }
+  - id: t04
+    prompt: "Code review this API patch and flag behavior changes with no tests."
+    split: train
+    family: api
+    should_activate: true
+    metadata: { baseline_success: 0.46 }
+  - id: t05
+    prompt: "Review data pipeline refactor for regression hazards and missing assertions."
+    split: train
+    family: pipeline
+    should_activate: true
+    metadata: { baseline_success: 0.44 }
+  - id: t06
+    prompt: "Inspect Python service patch for edge-case bugs introduced by new branching."
+    split: train
+    family: service
+    should_activate: true
+    metadata: { baseline_success: 0.47 }
+  - id: t07
+    prompt: "Create a release checklist for deployment runbook updates."
+    split: train
+    family: docs
+    should_activate: false
+    metadata: { baseline_success: 0.68 }
+  - id: t08
+    prompt: "Summarize meeting notes into action items for the backend team."
+    split: train
+    family: planning
+    should_activate: false
+    metadata: { baseline_success: 0.70 }
+  - id: t09
+    prompt: "Draft onboarding documentation for new engineers."
+    split: train
+    family: docs
+    should_activate: false
+    metadata: { baseline_success: 0.72 }
+  - id: t10
+    prompt: "Plan sprint goals for reliability improvements."
+    split: train
+    family: planning
+    should_activate: false
+    metadata: { baseline_success: 0.69 }
+  - id: t11
+    prompt: "Write customer-facing release notes from merged pull requests."
+    split: train
+    family: comms
+    should_activate: false
+    metadata: { baseline_success: 0.71 }
+  - id: t12
+    prompt: "Generate architecture diagram notes for event-driven services."
+    split: train
+    family: architecture
+    should_activate: false
+    metadata: { baseline_success: 0.66 }
+
+  - id: t13
+    prompt: "Review this Python PR and identify false-negative scenarios in tests."
+    split: validation
+    family: auth
+    should_activate: true
+    metadata: { baseline_success: 0.43 }
+  - id: t14
+    prompt: "Prioritize code review findings for recent serializer bugfixes."
+    split: validation
+    family: parser
+    should_activate: true
+    metadata: { baseline_success: 0.45 }
+  - id: t15
+    prompt: "Audit this payments patch for silent behavior regressions."
+    split: validation
+    family: billing
+    should_activate: true
+    metadata: { baseline_success: 0.44 }
+  - id: t16
+    prompt: "Evaluate whether the new API guard clauses are sufficiently tested."
+    split: validation
+    family: api
+    should_activate: true
+    metadata: { baseline_success: 0.47 }
+  - id: t17
+    prompt: "Create OKRs for platform team process maturity."
+    split: validation
+    family: planning
+    should_activate: false
+    metadata: { baseline_success: 0.70 }
+  - id: t18
+    prompt: "Rewrite internal handbook sections for tone consistency."
+    split: validation
+    family: docs
+    should_activate: false
+    metadata: { baseline_success: 0.73 }
+
+  - id: t19
+    prompt: "Review async worker changes and call out high-severity regressions."
+    split: test
+    family: workers
+    should_activate: true
+    metadata: { baseline_success: 0.42 }
+  - id: t20
+    prompt: "Identify missing tests in this Python cache invalidation change set."
+    split: test
+    family: cache
+    should_activate: true
+    metadata: { baseline_success: 0.46 }
+  - id: t21
+    prompt: "Perform PR risk review for concurrency fixes in queue processing."
+    split: test
+    family: queue
+    should_activate: true
+    metadata: { baseline_success: 0.44 }
+  - id: t22
+    prompt: "Assess regression risk in refactored retry logic for webhooks."
+    split: test
+    family: webhooks
+    should_activate: true
+    metadata: { baseline_success: 0.45 }
+  - id: t23
+    prompt: "Draft FAQ content for billing portal changes."
+    split: test
+    family: comms
+    should_activate: false
+    metadata: { baseline_success: 0.72 }
+  - id: t24
+    prompt: "Prepare hiring interview loop notes from candidate feedback."
+    split: test
+    family: hiring
+    should_activate: false
+    metadata: { baseline_success: 0.74 }
