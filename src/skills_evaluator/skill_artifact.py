@@ -54,6 +54,8 @@ def load_skill_artifact(skill_dir: Path) -> SkillArtifact:
             continue
         if path.name == "SKILL.md":
             continue
+        if "evals" in path.relative_to(skill_dir).parts:
+            continue
         rel = path.relative_to(skill_dir).as_posix()
         support_files[rel] = path.read_text(encoding="utf-8")
 

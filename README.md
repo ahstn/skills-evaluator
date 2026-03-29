@@ -44,6 +44,23 @@ mise run test
 - `src/skills_evaluator/reporting.py`: markdown report generation
 - `src/skills_evaluator/cli.py`: CLI commands
 
+## Skill eval convention
+
+Keep eval assets under the skill directory:
+
+```text
+my-skill/
+├── SKILL.md
+├── references/
+└── evals/
+    ├── tasks.yaml
+    └── ...
+```
+
+- `evaluate` and `optimize` default to `evals/tasks.yaml` under `--skill-dir`
+- `--tasks-file` still works as an explicit override
+- files under `evals/` are ignored when loading skill support files, so they do not bloat skill context
+
 ## Quick start
 
 Use the included sample skill and tasks:
@@ -51,7 +68,6 @@ Use the included sample skill and tasks:
 ```bash
 uv run skills-evaluator evaluate \
   --skill-dir examples/skills/sample-code-review \
-  --tasks-file examples/tasks.yaml \
   --report-file outputs/report.md \
   --json-file outputs/eval.json
 ```
@@ -69,7 +85,6 @@ Run local optimizer loop:
 ```bash
 uv run skills-evaluator optimize \
   --skill-dir examples/skills/sample-code-review \
-  --tasks-file examples/tasks.yaml \
   --out-dir outputs/optimized-skill \
   --report-file outputs/optimized-report.md \
   --backend local
@@ -82,11 +97,19 @@ You can switch optimizer backend to `gepa`.
 ```bash
 uv run skills-evaluator optimize \
   --skill-dir examples/skills/sample-code-review \
-  --tasks-file examples/tasks.yaml \
   --out-dir outputs/optimized-skill \
   --report-file outputs/optimized-report.md \
   --backend gepa \
   --gepa-reflection-model openai/gpt-5.1
+```
+
+Override the default dataset location when needed:
+
+```bash
+uv run skills-evaluator evaluate \
+  --skill-dir skills/markit \
+  --tasks-file outputs/custom-tasks.yaml \
+  --report-file outputs/markit-report.md
 ```
 
 If GEPA/model setup fails, the optimizer automatically falls back to local mutations.

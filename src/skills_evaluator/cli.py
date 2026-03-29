@@ -23,6 +23,19 @@ app = typer.Typer(
 console = Console()
 
 
+def _resolve_tasks_file(skill_dir: Path, tasks_file: Path | None) -> Path:
+    if tasks_file is not None:
+        return tasks_file
+
+    default_tasks_file = skill_dir.resolve() / "evals" / "tasks.yaml"
+    if default_tasks_file.exists():
+        return default_tasks_file
+
+    raise typer.BadParameter(
+        "Task dataset not found. Pass --tasks-file or add evals/tasks.yaml under --skill-dir."
+    )
+
+
 def _resolve_harness(kind: str, replay_file: Path | None, seed: int):
     if kind == "heuristic":
         return HeuristicHarness(seed=seed)
@@ -71,8 +84,11 @@ def make_placebo(
 @app.command("evaluate")
 def evaluate(
     skill_dir: Annotated[Path, typer.Option(help="Directory containing SKILL.md")],
-    tasks_file: Annotated[Path, typer.Option(help="Task dataset JSON/YAML file")],
     report_file: Annotated[Path, typer.Option(help="Markdown report output path")],
+    tasks_file: Annotated[
+        Path | None,
+        typer.Option(help="Task dataset JSON/YAML file (defaults to <skill-dir>/evals/tasks.yaml)"),
+    ] = None,
     json_file: Annotated[Path | None, typer.Option(help="Optional JSON output path")] = None,
     harness: Annotated[str, typer.Option(help="Harness: heuristic|replay")] = "heuristic",
     replay_file: Annotated[
@@ -81,6 +97,7 @@ def evaluate(
     seed: Annotated[int, typer.Option(help="Seed for heuristic harness")] = 0,
 ) -> None:
     skill = load_skill_artifact(skill_dir)
+    tasks_file = _resolve_tasks_file(skill_dir, tasks_file)
     dataset = load_task_dataset(tasks_file)
 
     harness_impl = _resolve_harness(kind=harness, replay_file=replay_file, seed=seed)
@@ -110,9 +127,12 @@ def evaluate(
 @app.command("optimize")
 def optimize(
     skill_dir: Annotated[Path, typer.Option(help="Directory containing SKILL.md")],
-    tasks_file: Annotated[Path, typer.Option(help="Task dataset JSON/YAML file")],
     out_dir: Annotated[Path, typer.Option(help="Directory to write optimized skill")],
     report_file: Annotated[Path, typer.Option(help="Markdown report output path")],
+    tasks_file: Annotated[
+        Path | None,
+        typer.Option(help="Task dataset JSON/YAML file (defaults to <skill-dir>/evals/tasks.yaml)"),
+    ] = None,
     backend: Annotated[str, typer.Option(help="Optimizer backend: local|gepa")] = "local",
     gepa_reflection_model: Annotated[
         str | None,
@@ -125,6 +145,7 @@ def optimize(
     seed: Annotated[int, typer.Option(help="Seed for heuristic harness")] = 0,
 ) -> None:
     skill = load_skill_artifact(skill_dir)
+    tasks_file = _resolve_tasks_file(skill_dir, tasks_file)
     dataset = load_task_dataset(tasks_file)
 
     harness_impl = _resolve_harness(kind=harness, replay_file=replay_file, seed=seed)
